@@ -1,0 +1,308 @@
+/* =====================================================================
+   VARIABLES GLOBALES (paleta, tipografía, radios y sombras)
+   Centralizar estos valores permite cambiar el look de toda la tienda
+   modificando una sola línea.
+   ===================================================================== */
+:root {
+  --color-cesped: #1b7a3d;      /* Verde principal (fútbol)   */
+  --color-cesped-oscuro: #14592d;
+  --color-acento: #f4b400;      /* Amarillo para destacar     */
+  --color-fondo: #f4f6f8;
+  --color-blanco: #ffffff;
+  --color-texto: #222222;
+  --color-gris: #6b7280;
+  --color-peligro: #d33;        /* Rojo para eliminar         */
+
+  --radio: 12px;
+  --sombra: 0 4px 14px rgba(0, 0, 0, 0.1);
+  --fuente: "Segoe UI", Tahoma, sans-serif;
+}
+
+/* ===== Reset básico ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fuente);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.5;
+}
+
+/* =====================================================================
+   ENCABEZADO
+   ===================================================================== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: var(--color-cesped);
+  color: var(--color-blanco);
+  box-shadow: var(--sombra);
+  position: sticky;   /* Se mantiene visible al hacer scroll */
+  top: 0;
+  z-index: 10;
+}
+
+.header__titulo {
+  font-size: 1.6rem;
+}
+
+/* Contenedor del ícono del carrito + badge */
+.header__carrito {
+  position: relative;
+  font-size: 1.8rem;
+}
+
+/* Burbuja con la cantidad de ítems */
+.header__badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background-color: var(--color-acento);
+  color: var(--color-texto);
+  font-size: 0.8rem;
+  font-weight: bold;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================================================
+   LAYOUT PRINCIPAL (catálogo + carrito)
+   Grid de 2 columnas en escritorio; se apila en móvil.
+   ===================================================================== */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.seccion__titulo {
+  margin-bottom: 1rem;
+  color: var(--color-cesped-oscuro);
+}
+
+/* =====================================================================
+   CATÁLOGO — grilla responsive de cards
+   ===================================================================== */
+.catalogo__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.card {
+  background-color: var(--color-blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);   /* Efecto de elevación al pasar el mouse */
+}
+
+.card__img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background-color: #e5e7eb;
+}
+
+.card__body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.card__nombre {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.card__precio {
+  color: var(--color-cesped);
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: auto;   /* Empuja el precio y el botón hacia abajo */
+}
+
+/* =====================================================================
+   BOTONES (estilos base y variantes)
+   ===================================================================== */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn--agregar {
+  background-color: var(--color-cesped);
+  color: var(--color-blanco);
+}
+
+.btn--agregar:hover {
+  background-color: var(--color-cesped-oscuro);
+}
+
+.btn--comprar {
+  background-color: var(--color-acento);
+  color: var(--color-texto);
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1.05rem;
+}
+
+.btn--comprar:hover {
+  opacity: 0.9;
+}
+
+/* =====================================================================
+   CARRITO (panel lateral)
+   ===================================================================== */
+.carrito {
+  background-color: var(--color-blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.2rem;
+  height: fit-content;
+  position: sticky;   /* Acompaña el scroll del catálogo */
+  top: 90px;
+}
+
+.carrito__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  max-height: 55vh;
+  overflow-y: auto;   /* Scroll interno si hay muchos ítems */
+}
+
+/* Fila de un producto dentro del carrito */
+.carrito-item {
+  display: grid;
+  grid-template-columns: 50px 1fr auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid #eee;
+}
+
+.carrito-item__img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.carrito-item__nombre {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.carrito-item__precio {
+  font-size: 0.8rem;
+  color: var(--color-gris);
+}
+
+/* Controles de cantidad (- valor +) */
+.cantidad {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.cantidad__btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--color-cesped);
+  color: var(--color-blanco);
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.cantidad__btn:hover {
+  background-color: var(--color-cesped-oscuro);
+}
+
+.cantidad__valor {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Botón para eliminar el producto por completo */
+.carrito-item__eliminar {
+  background: none;
+  border: none;
+  color: var(--color-peligro);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* Mensaje cuando el carrito no tiene productos */
+.carrito__vacio {
+  text-align: center;
+  color: var(--color-gris);
+  padding: 1.5rem 0;
+}
+
+.carrito__footer {
+  border-top: 2px solid #eee;
+  padding-top: 1rem;
+}
+
+.carrito__total {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 0.8rem;
+  text-align: right;
+}
+
+/* =====================================================================
+   PIE DE PÁGINA
+   ===================================================================== */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--color-gris);
+  font-size: 0.9rem;
+}
+
+/* =====================================================================
+   RESPONSIVE — en pantallas chicas el carrito pasa debajo del catálogo
+   ===================================================================== */
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .carrito {
+    position: static;   /* Deja de ser fijo en móvil */
+  }
+}

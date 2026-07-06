@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fútbol Store — Simulador de Carrito</title>
+
+  <!-- ===== CDN: Toastify (CSS) — notificaciones limpias ===== -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+  />
+
+  <!-- ===== Estilos propios ===== -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== ENCABEZADO: título + contador de ítems del carrito ===== -->
+  <header class="header">
+    <h1 class="header__titulo">⚽ Fútbol Store</h1>
+    <div class="header__carrito">
+      <span class="header__carrito-icono">🛒</span>
+      <!-- El badge se actualiza dinámicamente desde el JS -->
+      <span id="contadorCarrito" class="header__badge">0</span>
+    </div>
+  </header>
+
+  <!-- ===== CONTENIDO PRINCIPAL: catálogo + carrito ===== -->
+  <main class="layout">
+    <!-- Sección del catálogo: se pinta dinámicamente con JS -->
+    <section class="catalogo">
+      <h2 class="seccion__titulo">Catálogo de Camisetas</h2>
+      <div id="contenedorProductos" class="catalogo__grid">
+        <!-- Las cards de producto se inyectan desde main.js -->
+      </div>
+    </section>
+
+    <!-- Panel lateral del carrito -->
+    <aside class="carrito">
+      <h2 class="seccion__titulo">Tu Carrito</h2>
+      <div id="contenedorCarrito" class="carrito__items">
+        <!-- Los ítems del carrito se inyectan desde main.js -->
+      </div>
+
+      <!-- Pie del carrito: total + acción de compra -->
+      <div class="carrito__footer">
+        <p class="carrito__total">
+          Total: <span id="totalCarrito">$0</span>
+        </p>
+        <button id="btnFinalizar" class="btn btn--comprar">
+          Finalizar Compra
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>Proyecto Final JavaScript — Fútbol Store © 2026</p>
+  </footer>
+
+  <!-- ===== CDN: Toastify (JS) ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <!-- ===== CDN: SweetAlert2 ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- ===== Lógica de la aplicación (defer: se ejecuta tras parsear el DOM) ===== -->
+  <script src="main.js" defer></script>
+</body>
+</html>

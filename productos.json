@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nombre": "Camiseta Titular River Plate 2024",
+    "precio": 85000,
+    "imagen": "https://via.placeholder.com/300x300?text=River+Plate"
+  },
+  {
+    "id": 2,
+    "nombre": "Camiseta Titular Selección Argentina 3 Estrellas",
+    "precio": 95000,
+    "imagen": "https://via.placeholder.com/300x300?text=Argentina"
+  },
+  {
+    "id": 3,
+    "nombre": "Camiseta Suplente River Plate 1986",
+    "precio": 110000,
+    "imagen": "https://via.placeholder.com/300x300?text=River+1986"
+  },
+  {
+    "id": 4,
+    "nombre": "Camiseta Retro Selección Argentina 1994",
+    "precio": 120000,
+    "imagen": "https://via.placeholder.com/300x300?text=Argentina+94"
+  }
+]
